@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you for providing feedback | Carinspect</title>
+  <style>
+    :root {
+      --green: #70bf44;
+      --green-dark: #4f9f2c;
+      --ink: #111816;
+      --muted: #5d6963;
+      --line: #dce8df;
+      --soft: #f4faf1;
+      --panel: #ffffff;
+      --dark: #17231b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f8f7;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .nav {
+      align-items: center;
+      display: flex;
+      gap: 28px;
+      justify-content: space-between;
+      margin: 0 auto;
+      max-width: 1180px;
+      min-height: 82px;
+      padding: 18px 28px;
+    }
+
+    .logo {
+      display: block;
+      height: auto;
+      width: 150px;
+    }
+
+    .nav-links {
+      align-items: center;
+      display: flex;
+      gap: 26px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #2f3632;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      align-items: center;
+      display: flex;
+      gap: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      color: var(--green-dark);
+      display: inline-flex;
+      font-size: 14px;
+      font-weight: 800;
+      justify-content: center;
+      line-height: 18px;
+      padding: 13px 20px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pill.primary {
+      background: var(--green);
+      color: #ffffff;
+      min-width: 166px;
+    }
+
+    .page {
+      margin: 0 auto;
+      max-width: 960px;
+      padding: 54px 28px 64px;
+    }
+
+    .feedback-shell {
+      display: block;
+    }
+
+    .feedback-card {
+      background: var(--panel);
+      border: 1px solid #edf1ee;
+      border-radius: 8px;
+      padding: 42px;
+    }
+
+    .eyebrow {
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      color: #050505;
+      font-size: 48px;
+      line-height: 56px;
+      margin: 0 0 16px;
+      max-width: 760px;
+    }
+
+    .intro {
+      color: #33403a;
+      font-size: 18px;
+      line-height: 29px;
+      margin: 0 0 32px;
+      max-width: 760px;
+    }
+
+    .rating-group {
+      background: #fbfdfb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .rating-label {
+      color: var(--dark);
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 16px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    .star {
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cfe6ca;
+      border-radius: 50%;
+      color: var(--green);
+      cursor: pointer;
+      display: inline-flex;
+      font-size: 34px;
+      height: 58px;
+      justify-content: center;
+      line-height: 1;
+      padding: 0;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+      width: 58px;
+    }
+
+    .star:hover,
+    .star:focus-visible {
+      background: var(--soft);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .star.is-filled {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .rating-help {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 22px;
+      margin: 0;
+    }
+
+    .form-panel {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .form-panel.is-visible {
+      display: block;
+    }
+
+    label {
+      color: var(--dark);
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    textarea,
+    input {
+      background: #ffffff;
+      border: 1px solid #d9e4dc;
+      border-radius: 8px;
+      color: var(--ink);
+      display: block;
+      font: inherit;
+      line-height: 24px;
+      padding: 14px 15px;
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 138px;
+      resize: vertical;
+    }
+
+    input {
+      margin-top: 14px;
+    }
+
+    .form-actions {
+      align-items: center;
+      display: flex;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .button {
+      background: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      font-size: 16px;
+      font-weight: 800;
+      justify-content: center;
+      line-height: 20px;
+      min-width: 150px;
+      padding: 15px 22px;
+      text-decoration: none;
+    }
+
+    .success-message {
+      background: var(--soft);
+      border: 1px solid #d8eccf;
+      border-radius: 8px;
+      color: #33403a;
+      display: none;
+      font-size: 15px;
+      line-height: 24px;
+      margin-top: 18px;
+      padding: 16px;
+    }
+
+    .success-message.is-visible {
+      display: block;
+    }
+
+    .google-panel {
+      background: var(--soft);
+      border: 1px solid #d8eccf;
+      border-radius: 8px;
+      color: var(--dark);
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+    }
+
+    .google-panel.is-visible {
+      display: block;
+    }
+
+    .google-panel h2 {
+      font-size: 22px;
+      line-height: 28px;
+      margin: 0 0 10px;
+    }
+
+    .google-panel p {
+      color: #33403a;
+      font-size: 16px;
+      line-height: 26px;
+      margin: 0 0 18px;
+    }
+
+    .google-panel .button {
+      color: #ffffff;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 20px;
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links {
+        display: none;
+      }
+
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 18px 20px;
+      }
+
+      .nav-actions {
+        width: 100%;
+      }
+
+      .pill,
+      .pill.primary {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .page {
+        padding: 28px 16px 42px;
+      }
+
+      .feedback-card {
+        padding: 26px 18px;
+      }
+
+      h1 {
+        font-size: 34px;
+        line-height: 40px;
+      }
+
+      .intro {
+        font-size: 16px;
+        line-height: 25px;
+      }
+
+      .rating-group {
+        padding: 20px 14px;
+      }
+
+      .stars {
+        gap: 7px;
+        justify-content: center;
+      }
+
+      .star {
+        font-size: 28px;
+        height: 48px;
+        width: 48px;
+      }
+
+      .form-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="https://www.carinspect.com.au/" aria-label="Carinspect home">
+        <img class="logo" src="Assets/687f7f909133142dc703becd_nav-logo.svg" alt="Carinspect">
+      </a>
+
+      <div class="nav-links" aria-hidden="true">
+        <a href="https://www.carinspect.com.au/about-us">About Us</a>
+        <a href="https://www.carinspect.com.au/how-it-works">How it Works</a>
+        <a href="https://www.carinspect.com.au/pricing">Pricing</a>
+        <a href="https://www.carinspect.com.au/locations">Locations</a>
+        <a href="https://www.carinspect.com.au/faqs">FAQs</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="pill" href="tel:1800725370">Call 7 Days</a>
+        <a class="pill primary" href="https://www.carinspect.com.au/">Book Online Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="feedback-shell">
+      <div class="feedback-card">
+        <p class="eyebrow">Inspection complete</p>
+        <h1>Thank you for providing feedback</h1>
+        <p class="intro">Please choose the star rating that best reflects your Carinspect experience. Your comments go straight to our team and help us improve the service.</p>
+
+        <div class="rating-group" aria-labelledby="rating-label">
+          <p class="rating-label" id="rating-label">How would you rate your inspection?</p>
+          <div class="stars" role="radiogroup" aria-labelledby="rating-label">
+            <button class="star" type="button" role="radio" aria-checked="false" aria-label="1 star" data-rating="1">&#9733;</button>
+            <button class="star" type="button" role="radio" aria-checked="false" aria-label="2 stars" data-rating="2">&#9733;</button>
+            <button class="star" type="button" role="radio" aria-checked="false" aria-label="3 stars" data-rating="3">&#9733;</button>
+            <button class="star" type="button" role="radio" aria-checked="false" aria-label="4 stars" data-rating="4">&#9733;</button>
+            <button class="star" type="button" role="radio" aria-checked="false" aria-label="5 stars" data-rating="5">&#9733;</button>
+          </div>
+          <p class="rating-help" id="ratingHelp">Select a star to continue.</p>
+        </div>
+
+        <form class="form-panel" id="feedbackForm">
+          <label for="feedback">Tell us about your experience</label>
+          <textarea id="feedback" name="feedback" placeholder="Share anything you'd like our team to know."></textarea>
+          <input id="email" name="email" type="email" placeholder="Email address, optional">
+          <div class="form-actions">
+            <button class="button" type="submit">Send feedback</button>
+          </div>
+        </form>
+
+        <div class="success-message" id="successMessage" role="status">
+          Thank you. Your feedback has been recorded for this mock flow.
+        </div>
+
+        <section class="google-panel" id="googlePanel" aria-live="polite">
+          <h2>Thank you for your feedback!</h2>
+          <p>Your feedback has been sent. If you have a moment to leave us a review on Google we'd very much appreciate it. It's the best way to help a growing business like ours.</p>
+          <a class="button" href="https://g.page/r/CfNd8B3TlRk6EAE/review" target="_blank" rel="noopener">Review on Google</a>
+        </section>
+      </div>
+    </section>
+
+    <p class="footer">&copy; Carinspect 2026. Need help? <a href="https://www.carinspect.com.au/contact-us-at-carinspect">Contact our team</a></p>
+  </main>
+
+  <script>
+    const googleReviewUrl = 'https://g.page/r/CfNd8B3TlRk6EAE/review';
+    const stars = Array.from(document.querySelectorAll('.star'));
+    const ratingHelp = document.getElementById('ratingHelp');
+    const feedbackForm = document.getElementById('feedbackForm');
+    const googlePanel = document.getElementById('googlePanel');
+    const successMessage = document.getElementById('successMessage');
+    let selectedRating = 0;
+
+    function setRating(rating) {
+      selectedRating = rating;
+      stars.forEach((star) => {
+        const starRating = Number(star.dataset.rating);
+        const isFilled = starRating <= rating;
+        star.classList.toggle('is-filled', isFilled);
+        star.setAttribute('aria-checked', String(starRating === rating));
+      });
+
+      successMessage.classList.remove('is-visible');
+      googlePanel.classList.remove('is-visible');
+      ratingHelp.textContent = rating >= 4
+        ? 'Thanks. Please add a little detail so we can share it with the team.'
+        : 'Thanks. Please add a little detail so our team can follow up.';
+      feedbackForm.classList.add('is-visible');
+      document.getElementById('feedback').focus();
+    }
+
+    stars.forEach((star) => {
+      star.addEventListener('click', () => setRating(Number(star.dataset.rating)));
+    });
+
+    feedbackForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      feedbackForm.classList.remove('is-visible');
+      if (selectedRating >= 5) {
+        successMessage.classList.remove('is-visible');
+        googlePanel.classList.add('is-visible');
+        return;
+      }
+
+      successMessage.textContent = `Thank you. Your ${selectedRating}-star feedback has been sent for this mock flow.`;
+      successMessage.classList.add('is-visible');
+    });
+
+    const initialRating = Number(new URLSearchParams(window.location.search).get('rating'));
+    if (initialRating >= 1 && initialRating <= 5) {
+      setRating(initialRating);
+    }
+
+    window.googleReviewUrl = googleReviewUrl;
+  </script>
+</body>
+</html>

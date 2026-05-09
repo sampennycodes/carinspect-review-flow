@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carinspect Email Preview</title>
+  <style>
+    :root {
+      --green: #70bf44;
+      --green-dark: #4f9f2c;
+      --ink: #17231b;
+      --muted: #68716c;
+      --line: #dce8df;
+      --page: #f4f7f6;
+      --panel: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .preview-bar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .preview-bar-inner {
+      align-items: center;
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      margin: 0 auto;
+      max-width: 980px;
+      padding: 16px 20px;
+    }
+
+    .preview-title {
+      min-width: 0;
+    }
+
+    .preview-title h1 {
+      font-size: 18px;
+      line-height: 24px;
+      margin: 0;
+    }
+
+    .preview-title p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 18px;
+      margin: 2px 0 0;
+    }
+
+    .toggle {
+      background: #edf4ef;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      white-space: nowrap;
+    }
+
+    .toggle button {
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 18px;
+      padding: 10px 18px;
+    }
+
+    .toggle button[aria-pressed="true"] {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .preview-shell {
+      margin: 0 auto;
+      max-width: 760px;
+      padding: 28px 14px 46px;
+    }
+
+    .viewport {
+      background: var(--panel);
+      border: 1px solid #edf1ee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    iframe {
+      border: 0;
+      display: block;
+      min-height: 980px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .preview-bar-inner {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .toggle {
+        width: 100%;
+      }
+
+      .toggle button {
+        flex: 1;
+      }
+
+      .preview-shell {
+        padding-top: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-bar">
+    <div class="preview-bar-inner">
+      <div class="preview-title">
+        <h1>Carinspect follow-up email</h1>
+        <p id="previewDescription">New review-flow version</p>
+      </div>
+
+      <div class="toggle" role="group" aria-label="Choose email version">
+        <button type="button" id="newToggle" aria-pressed="true">New</button>
+        <button type="button" id="oldToggle" aria-pressed="false">Original</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-shell">
+    <div class="viewport">
+      <iframe id="emailFrame" title="Carinspect email preview" src="carinspect-review-email.html"></iframe>
+    </div>
+  </main>
+
+  <script>
+    const versions = {
+      new: {
+        src: 'carinspect-review-email.html',
+        label: 'New review-flow version',
+      },
+      old: {
+        src: 'carinspect-review-email-original.html',
+        label: 'Original discount email',
+      },
+    };
+
+    const frame = document.getElementById('emailFrame');
+    const description = document.getElementById('previewDescription');
+    const newToggle = document.getElementById('newToggle');
+    const oldToggle = document.getElementById('oldToggle');
+
+    function setHeight() {
+      try {
+        const doc = frame.contentDocument || frame.contentWindow.document;
+        const height = Math.max(
+          doc.body.scrollHeight,
+          doc.documentElement.scrollHeight
+        );
+        frame.style.height = `${height}px`;
+      } catch (error) {
+        frame.style.height = '1100px';
+      }
+    }
+
+    function setVersion(version, updateUrl = true) {
+      const active = versions[version] ? version : 'new';
+      frame.src = versions[active].src;
+      description.textContent = versions[active].label;
+      newToggle.setAttribute('aria-pressed', String(active === 'new'));
+      oldToggle.setAttribute('aria-pressed', String(active === 'old'));
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (active === 'new') {
+          url.searchParams.delete('version');
+        } else {
+          url.searchParams.set('version', active);
+        }
+        window.history.replaceState({}, '', url);
+      }
+    }
+
+    newToggle.addEventListener('click', () => setVersion('new'));
+    oldToggle.addEventListener('click', () => setVersion('old'));
+    frame.addEventListener('load', setHeight);
+    window.addEventListener('resize', setHeight);
+
+    const initialVersion = new URLSearchParams(window.location.search).get('version');
+    setVersion(initialVersion === 'old' ? 'old' : 'new', false);
+  </script>
+</body>
+</html>
